@@ -385,7 +385,7 @@ a {
   display: inline-flex;
   padding: 3px;
   gap: 3px;
-  background: var(--surface-2);
+  background: #eef1f7;
   border: 1px solid var(--border);
   border-radius: 10px;
 }
@@ -397,14 +397,15 @@ a {
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: #64748b;
   cursor: pointer;
 }
 
 .segmented button.active {
   background: #fff;
   color: var(--primary-strong);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+  outline: 1px solid #c7d2fe;
 }
 
 .play-stage {
@@ -462,6 +463,12 @@ a {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
+}
+
+.hud-boost {
+  color: #a5b4fc;
+  padding-left: 10px;
+  border-left: 1px solid rgba(148, 163, 184, 0.35);
 }
 
 .hud-bottom {
@@ -705,7 +712,7 @@ a {
 
   .hud-pill {
     font-size: 12px;
-    gap: 10px;
+    gap: 8px;
     padding: 6px 10px;
   }
 
@@ -716,6 +723,43 @@ a {
   .joystick {
     width: 104px;
     height: 104px;
+  }
+
+  .boost-btn {
+    width: 74px;
+    height: 74px;
+    bottom: 22px;
+    right: 14px;
+  }
+
+  .leaderboard {
+    min-width: 124px;
+    padding: 8px 10px;
+  }
+
+  .leader-row {
+    font-size: 12px;
+  }
+}
+
+/* 竖屏手机：舞台给足高度，避免摇杆/排行榜/加速键互相压叠 */
+@media (max-width: 640px) and (orientation: portrait) {
+  .play-stage {
+    aspect-ratio: auto;
+    height: min(62vh, 560px);
+  }
+
+  .play-stage .leaderboard {
+    transform: scale(0.94);
+    transform-origin: top right;
+  }
+
+  .hud {
+    padding: 10px;
+  }
+
+  .respawn-overlay .big {
+    font-size: 34px;
   }
 }
 

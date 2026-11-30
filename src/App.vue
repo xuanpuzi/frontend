@@ -29,7 +29,7 @@ const dotClass = computed(() => {
   <div class="app-shell">
     <header class="app-header">
       <RouterLink to="/" class="brand" style="color: inherit">
-        <span class="brand-mark">🐍</span>
+        <span class="brand-mark" aria-hidden="true">蛇</span>
         <span>局域网蛇对战</span>
       </RouterLink>
 

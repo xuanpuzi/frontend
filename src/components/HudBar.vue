@@ -25,15 +25,11 @@ const boostText = computed(() => {
         <span>得分 <strong>{{ hud.score }}</strong></span>
         <span>长度 <strong>{{ hud.length }}</strong></span>
         <span>击杀 <strong>{{ hud.kills }}</strong></span>
+        <span class="hud-boost">{{ boostText }}</span>
+        <span v-if="hud.invincible" class="badge ok">无敌</span>
       </div>
       <div class="hud-pill">
         <span class="hud-timer">{{ timeText }}</span>
-      </div>
-    </div>
-    <div class="hud-bottom">
-      <div class="hud-pill">
-        <span>{{ boostText }}</span>
-        <span v-if="hud.invincible" class="badge ok">无敌</span>
       </div>
     </div>
   </div>
