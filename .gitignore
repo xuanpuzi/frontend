@@ -1,0 +1,50 @@
+# ---- 依赖 ----
+node_modules/
+.pnpm-store/
+.yarn/
+jspm_packages/
+
+# ---- 构建产物 ----
+dist/
+dist-ssr/
+build/
+.vite/
+.vitepress/cache/
+*.tsbuildinfo
+coverage/
+.nyc_output/
+stats.html
+
+# ---- 环境变量（保留示例文件）----
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# ---- 日志 ----
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---- 本地配置 / 缓存 ----
+*.local
+.cache/
+.temp/
+.eslintcache
+.stylelintcache
+.DS_Store
+Thumbs.db
+
+# ---- 编辑器 / IDE ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
