@@ -1,16 +1,39 @@
 /**
  * UI 视觉与运行时自检：用无头 Edge 走一遍 首页 → 大厅 → 对局
- * 用法：node scripts/ui-check.mjs <baseUrl> <outputDir>
+ * 用法：node scripts/ui-check.mjs [--base <url>] [--out <dir>] [--width n] [--height n]
  * 前置：Edge 以 --remote-debugging-port=9222 启动
  */
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-const BASE = process.argv[2] || 'http://127.0.0.1:8080'
-const OUT = process.argv[3] || path.resolve('.ui-shots')
-const VIEW_WIDTH = Number(process.argv[4] || 1280)
-const VIEW_HEIGHT = Number(process.argv[5] || 900)
+// 支持 `--key value` / `--key=value` / `-k value`，未命中的裸参数按位置兜底
+const FLAGS = { '--base': 'base', '--url': 'base', '--out': 'out', '--width': 'width', '--height': 'height' }
+const argv = process.argv.slice(2)
+const opts = {}
+const positional = []
+for (let i = 0; i < argv.length; i++) {
+  const token = argv[i]
+  const eq = token.indexOf('=')
+  const key = eq > 0 ? token.slice(0, eq) : token
+  const slot = FLAGS[key]
+  if (slot) {
+    opts[slot] = eq > 0 ? token.slice(eq + 1) : argv[++i]
+  } else {
+    positional.push(token)
+  }
+}
+
+const BASE = opts.base || positional[0] || 'http://127.0.0.1:8080'
+const OUT = opts.out || positional[1] || path.resolve('.ui-shots')
+const VIEW_WIDTH = Number(opts.width || positional[2] || 1280)
+const VIEW_HEIGHT = Number(opts.height || positional[3] || 900)
+
+if (!Number.isFinite(VIEW_WIDTH) || !Number.isFinite(VIEW_HEIGHT)) {
+  console.error('参数错误：--width / --height 需为数字')
+  process.exit(2)
+}
+
 const IS_MOBILE = VIEW_WIDTH < 600
 const CDP_PORT = 9222
 

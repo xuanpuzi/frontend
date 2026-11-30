@@ -92,9 +92,18 @@ node scripts/e2e-smoke.mjs --base http://127.0.0.1:8080
 用无头 Edge + Chrome DevTools Protocol 打开页面，采集 `window.onerror` 与 console error，并截图到 `.ui-shots/`。
 
 ```bash
-node scripts/ui-check.mjs                                  # 桌面 1280×800
-node scripts/ui-check.mjs --width 390 --height 844         # 移动端竖屏
-node scripts/ui-check.mjs --url http://localhost:5173/play # 指定路由
+node scripts/ui-check.mjs                            # 桌面 1280×900
+node scripts/ui-check.mjs --width 390 --height 844   # 移动端竖屏
+node scripts/ui-check.mjs --base http://127.0.0.1:5173   # 指向 Vite dev server
+node scripts/ui-check.mjs --out .ui-shots/mobile     # 指定截图目录
+```
+
+脚本默认连接 `127.0.0.1:9222`，需要先起一个带调试端口的浏览器：
+
+```bash
+"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" \
+  --headless=new --disable-gpu --remote-debugging-port=9222 \
+  --user-data-dir=/tmp/edge-snake about:blank
 ```
 
 ## 与后端契约的补充约定
