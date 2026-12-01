@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { InputController } from '../src/game/input'
+// 你好呀！
 
 describe('InputController', () => {
   let send: ReturnType<typeof vi.fn>
