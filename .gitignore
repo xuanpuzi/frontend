@@ -15,6 +15,11 @@ coverage/
 .nyc_output/
 stats.html
 
+# ---- 测试产物 / 自检截图 ----
+.ui-shots/
+test-results/
+playwright-report/
+
 # ---- 环境变量（保留示例文件）----
 .env
 .env.*
